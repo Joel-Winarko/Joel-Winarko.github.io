@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Joel Winarko — Aspiring Entrepreneur</title>
+  <meta name="description" content="Personal entrepreneurial portfolio of Joel Winarko. Documenting my journey in sales, marketing, customer acquisition, and building service-based businesses." />
+  
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #fafafa;
+      --text: #111111;
+      --muted: #666666;
+      --border: #e5e5e5;
+      --border-dark: #111111;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --max-width: 960px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Typography Helpers */
+    .mono {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .section {
+      padding: 96px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-header {
+      margin-bottom: 48px;
+    }
+
+    .section-header h2 {
+      font-size: 1.75rem;
+      font-weight: 500;
+      letter-spacing: -0.025em;
+      margin-top: 8px;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+    }
+
+    .brand {
+      font-weight: 600;
+      font-size: 0.95rem;
+      letter-spacing: -0.02em;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 28px;
+    }
+
+    nav a {
+      font-size: 0.875rem;
+      color: var(--muted);
+      transition: color 0.15s ease;
+    }
+
+    nav a:hover {
+      color: var(--text);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 120px 0 104px;
+    }
+
+    .hero .mono {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      background-color: var(--text);
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.25rem, 5vw, 3.5rem);
+      font-weight: 500;
+      line-height: 1.12;
+      letter-spacing: -0.035em;
+      max-width: 760px;
+      margin-bottom: 24px;
+    }
+
+    .hero p {
+      font-size: 1.125rem;
+      color: var(--muted);
+      max-width: 620px;
+      margin-bottom: 40px;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 22px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      border: 1px solid var(--border-dark);
+      transition: all 0.15s ease;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background-color: var(--text);
+      color: var(--bg);
+    }
+
+    .btn-primary:hover {
+      background-color: #2c2c2c;
+    }
+
+    .btn-secondary {
+      background-color: var(--bg);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--border-dark);
+    }
+
+    /* About */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 48px;
+    }
+
+    .about-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .meta-item {
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+
+    .meta-item p {
+      font-size: 0.9rem;
+      margin-top: 4px;
+    }
+
+    .about-text p {
+      margin-bottom: 20px;
+      color: #262626;
+    }
+
+    .about-text p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Learning Grid */
+    .learning-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--border);
+      border-left: 1px solid var(--border);
+    }
+
+    .learning-card {
+      padding: 28px;
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+    }
+
+    .learning-card h3 {
+      font-size: 1rem;
+      font-weight: 500;
+      margin: 10px 0 8px;
+    }
+
+    .learning-card p {
+      font-size: 0.875rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    /* Projects */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 32px;
+    }
+
+    .filter-btn {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+    }
+
+    .project-list {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--border);
+    }
+
+    .project-item {
+      display: grid;
+      grid-template-columns: 150px 1fr auto;
+      gap: 24px;
+      align-items: start;
+      padding: 28px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .project-item.hidden {
+      display: none;
+    }
+
+    .badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 4px 8px;
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: var(--surface);
+    }
+
+    .badge-solid {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+    }
+
+    .project-content h3 {
+      font-size: 1.1rem;
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+
+    .project-content p {
+      font-size: 0.925rem;
+      color: var(--muted);
+      max-width: 580px;
+    }
+
+    .project-date {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    /* Journey Log */
+    .journey-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .journey-entry {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 32px;
+      padding: 28px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .journey-entry h3 {
+      font-size: 1.05rem;
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+
+    .journey-entry p {
+      font-size: 0.925rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .journey-entry p:last-child {
+      margin-bottom: 0;
+    }
+
+    .lesson-note {
+      font-size: 0.85rem;
+      color: var(--text);
+      padding-left: 12px;
+      border-left: 2px solid var(--text);
+      margin-top: 12px;
+    }
+
+    /* Contact */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .email-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border: 1px solid var(--border);
+      padding: 16px 20px;
+      margin: 24px 0 16px;
+      background: var(--surface);
+    }
+
+    .email-address {
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      word-break: break-all;
+    }
+
+    .copy-btn {
+      background: var(--text);
+      color: var(--bg);
+      border: none;
+      padding: 8px 14px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease;
+    }
+
+    .copy-btn:hover {
+      background: #333333;
+    }
+
+    .social-links {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--border);
+    }
+
+    .social-link {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.95rem;
+      transition: padding-left 0.15s ease;
+    }
+
+    .social-link:hover {
+      padding-left: 6px;
+    }
+
+    .social-link span {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 36px 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 768px) {
+      .section {
+        padding: 68px 0;
+      }
+
+      .hero {
+        padding: 76px 0 68px;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      nav ul {
+        display: none;
+        position: absolute;
+        top: 68px;
+        left: 0;
+        right: 0;
+        background: var(--bg);
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        padding: 20px 24px;
+        gap: 16px;
+      }
+
+      nav ul.open {
+        display: flex;
+      }
+
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+
+      .learning-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .project-item {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .journey-entry {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container nav-inner">
+      <a href="#top" class="brand">Joel Winarko</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">Menu</button>
+      <nav>
+        <ul id="navMenu">
+          <li><a href="#about">About</a></li>
+          <li><a href="#learning">Learning</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#journey">Journey</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 1. Hero / Homepage -->
+    <section class="hero">
+      <div class="container">
+        <div class="mono"><span class="status-dot"></span> Indonesia · Building from Zero</div>
+        <h1>Learning to build service-based businesses through execution, sales, and real-world problem solving.</h1>
+        <p>I'm Joel Winarko, a 17-year-old aspiring entrepreneur documenting my journey from the beginning. I'm focused on developing practical business skills, working with real people, and learning directly from experienced builders.</p>
+        <div class="btn-group">
+          <a href="#projects" class="btn btn-primary">View Projects &amp; Experiments</a>
+          <a href="#contact" class="btn btn-secondary">Connect With Me</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. About Me -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="mono">01 / About Me</span>
+          <h2>Honest about where I am. Serious about where I'm going.</h2>
+        </div>
+        <div class="about-grid">
+          <div class="about-meta">
+            <div class="meta-item">
+              <span class="mono">Location</span>
+              <p>Indonesia</p>
+            </div>
+            <div class="meta-item">
+              <span class="mono">Focus</span>
+              <p>Sales, Customer Acquisition &amp; Service Businesses</p>
+            </div>
+            <div class="meta-item">
+              <span class="mono">Open To</span>
+              <p>Mentorship, Collaboration, &amp; Entry-Level Client Work</p>
+            </div>
+          </div>
+          <div class="about-text">
+            <p>I'm at the very start of my entrepreneurial journey. I don't run a big agency and I won't pretend to have years of experience I haven't earned yet. Instead, this site is a transparent record of what I'm studying, testing, and building right now.</p>
+            <p>What draws me to entrepreneurship is the direct link between solving a real problem and creating measurable value. Right now, I'm especially interested in service-based businesses—because they force you to learn the fundamentals first: finding customers, communicating clearly, delivering what you promise, and handling feedback.</p>
+            <p>My goal over the next few years is to build strong foundational skills, collaborate on meaningful projects with real clients, learn from founders who are further ahead, and eventually build an independent business of my own.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. What I'm Learning -->
+    <section id="learning" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="mono">02 / What I'm Learning</span>
+          <h2>Core skills I'm actively practicing.</h2>
+        </div>
+        <div class="learning-grid">
+          <div class="learning-card">
+            <span class="mono">01</span>
+            <h3>Sales</h3>
+            <p>Learning how to structure discovery conversations, ask better questions, handle objections honestly, and present clear offers.</p>
+          </div>
+          <div class="learning-card">
+            <span class="mono">02</span>
+            <h3>Customer Acquisition</h3>
+            <p>Exploring outbound outreach, lead research, positioning, and repeatable ways for small businesses to find their first clients.</p>
+          </div>
+          <div class="learning-card">
+            <span class="mono">03</span>
+            <h3>Marketing</h3>
+            <p>Studying offer clarity, copywriting, audience understanding, and how to turn attention into genuine interest without hype.</p>
+          </div>
+          <div class="learning-card">
+            <span class="mono">04</span>
+            <h3>Business Development</h3>
+            <p>Building relationships, identifying partnership opportunities, and spotting practical ways to help businesses grow.</p>
+          </div>
+          <div class="learning-card">
+            <span class="mono">05</span>
+            <h3>Negotiation</h3>
+            <p>Understanding value, setting fair expectations, and finding agreements that work for both sides long term.</p>
+          </div>
+          <div class="learning-card">
+            <span class="mono">06</span>
+            <h3>Communication</h3>
+            <p>Writing concise messages, listening closely, following up reliably, and turning complex ideas into simple plans.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Projects -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="mono">03 / Projects &amp; Experiments</span>
+          <h2>Documenting work in progress and future ideas.</h2>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Filter projects">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="in-progress">In Progress</button>
+          <button class="filter-btn" data-filter="completed">Completed</button>
+          <button class="filter-btn" data-filter="planned">Planned</button>
+        </div>
+
+        <div class="project-list" id="projectList">
+          <!-- To add a new project, copy one .project-item block below and update the text and data-status -->
+          <div class="project-item" data-status="completed">
+            <div><span class="badge badge-solid">Completed</span></div>
+            <div class="project-content">
+              <h3>Personal Entrepreneurial Portfolio</h3>
+              <p>Designed, wrote, and published this minimalist portfolio to document my progress honestly and create a central place for founders and collaborators to reach me.</p>
+            </div>
+            <div class="project-date">Dec 2026</div>
+          </div>
+
+          <div class="project-item" data-status="in-progress">
+            <div><span class="badge">In Progress</span></div>
+            <div class="project-content">
+              <h3>Outbound Outreach &amp; Cold Email Practice</h3>
+              <p>Researching local and online service businesses, drafting concise outreach messages, and tracking response rates to sharpen real-world communication skills.</p>
+            </div>
+            <div class="project-date">Ongoing</div>
+          </div>
+
+          <div class="project-item" data-status="planned">
+            <div><span class="badge">Planned</span></div>
+            <div class="project-content">
+              <h3>First Service-Based Micro-Experiment</h3>
+              <p>Identifying one specific problem small businesses face—such as lead organization or follow-up—and offering a simple, low-risk pilot project to gain hands-on experience.</p>
+            </div>
+            <div class="project-date">Q1 2027</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. My Journey -->
+    <section id="journey" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="mono">04 / My Journey</span>
+          <h2>Weekly log of progress, lessons, and challenges.</h2>
+        </div>
+
+        <div class="journey-list">
+          <!-- Add your newest weekly log entry at the top of this list -->
+          <div class="journey-entry">
+            <div class="mono">Log 01 · Dec 2026</div>
+            <div>
+              <h3>Launching My Public Portfolio</h3>
+              <p>Decided to stop waiting until I have a big resume before putting myself out there. Built a clean, honest starting point where I can track what I learn each week and invite feedback from people with more experience.</p>
+              <div class="lesson-note"><strong>Key lesson:</strong> Clarity and honesty build far more trust than trying to sound bigger than you are.</div>
+            </div>
+          </div>
+
+          <div class="journey-entry">
+            <div class="mono">Next Up</div>
+            <div>
+              <h3>Talking to Real Business Owners</h3>
+              <p>My immediate focus is reaching out to small business owners and experienced entrepreneurs to ask smart questions, learn how they actually acquired their first customers, and look for small ways I can contribute.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Contact -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="mono">05 / Contact</span>
+          <h2>Let's connect.</h2>
+        </div>
+        <div class="contact-grid">
+          <div>
+            <p>Whether you're a founder willing to share advice, someone looking for a motivated collaborator on a project, or a fellow learner building something from scratch—I'd genuinely appreciate hearing from you.</p>
+            <div class="email-box">
+              <span class="email-address" id="emailText">joelwinarko5@gmail.com</span>
+              <button class="copy-btn" id="copyEmailBtn">Copy Email</button>
+            </div>
+            <p class="mono" style="margin-top: 8px;">Or click directly: <a href="mailto:joelwinarko5@gmail.com" style="text-decoration: underline; color: var(--text);">Open Mail App</a></p>
+          </div>
+          <div class="social-links">
+            <!-- Replace the href="#" placeholders with your actual profile URLs when ready -->
+            <a href="#" class="social-link" target="_blank" rel="noopener">
+              <strong>LinkedIn</strong>
+              <span>linkedin.com/in/your-handle ↗</span>
+            </a>
+            <a href="#" class="social-link" target="_blank" rel="noopener">
+              <strong>X / Twitter</strong>
+              <span>@your-handle ↗</span>
+            </a>
+            <a href="#" class="social-link" target="_blank" rel="noopener">
+              <strong>Instagram</strong>
+              <span>@your-handle ↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-inner">
+      <div>&copy; <span id="year"></span> Joel Winarko. Built cleanly and honestly.</div>
+      <div class="mono">Indonesia</div>
+    </div>
+  </footer>
+
+  <script>
+    // Set current year in footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Mobile menu toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const navMenu = document.getElementById('navMenu');
+    menuToggle.addEventListener('click', () => {
+      navMenu.classList.toggle('open');
+      menuToggle.textContent = navMenu.classList.contains('open') ? 'Close' : 'Menu';
+    });
+
+    // Close mobile menu when a link is clicked
+    navMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navMenu.classList.remove('open');
+        menuToggle.textContent = 'Menu';
+      });
+    });
+
+    // Project filter tabs
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const projectItems = document.querySelectorAll('.project-item');
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const filter = btn.getAttribute('data-filter');
+        projectItems.forEach(item => {
+          const status = item.getAttribute('data-status');
+          if (filter === 'all' || status === filter) {
+            item.classList.remove('hidden');
+          } else {
+            item.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // Copy email to clipboard
+    const copyBtn = document.getElementById('copyEmailBtn');
+    const emailText = document.getElementById('emailText').textContent;
+
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(emailText);
+        copyBtn.textContent = 'Copied!';
+        setTimeout(() => (copyBtn.textContent = 'Copy Email'), 2000);
+      } catch (err) {
+        copyBtn.textContent = 'Copy Failed';
+        setTimeout(() => (copyBtn.textContent = 'Copy Email'), 2000);
+      }
+    });
+  </script>
+</body>
+</html>
